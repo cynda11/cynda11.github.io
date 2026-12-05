@@ -1,0 +1,201 @@
+---
+import { name } from '../site';
+
+interface Props {
+	page: 'home' | 'about' | 'research' | 'misc';
+	subpageTitle?: string;
+}
+
+const { page, subpageTitle } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const navigation = [
+	{ label: 'home', path: '/' },
+	{ label: 'about', path: '/about/' },
+	{ label: 'research', path: '/research/' },
+	{ label: 'misc', path: '/misc/' },
+];
+---
+
+<html lang="en" id="top">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+		<meta name="description" content={`Research on algorithmic collusion and price competition by ${name}.`} />
+		<title>{page === 'home' ? name : `${subpageTitle ?? page} — ${name}`}</title>
+	</head>
+	<body>
+		<header class="site-header">
+			<nav class="shell navigation" aria-label="Main navigation">
+				<a class="wordmark" href={`${base}/`} aria-label={`${name} — home`}>ks.</a>
+				<ul>
+					{navigation.map(({ label, path }) => (
+						<li>
+							<a href={base + path} aria-current={page === label ? (subpageTitle ? 'location' : 'page') : undefined}>
+								{label}
+							</a>
+						</li>
+					))}
+				</ul>
+			</nav>
+		</header>
+
+		<main class="shell">
+			<slot />
+		</main>
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--paper: #fffae9;
+		--surface: #fffdf5;
+		--ink: #262a20;
+		--muted: #595745;
+		--line: #ded4b3;
+		--banana: #f9db72;
+		color-scheme: light;
+		background: var(--paper);
+		color: var(--ink);
+		font-family: system-ui, sans-serif;
+	}
+
+	*, *::before, *::after {
+		box-sizing: border-box;
+	}
+
+	body {
+		margin: 0;
+	}
+
+	a {
+		color: inherit;
+		text-underline-offset: 0.25em;
+	}
+
+	a:focus-visible {
+		outline: 2px solid #536936;
+		outline-offset: 5px;
+	}
+
+	h1, h2 {
+		font-family: Georgia, serif;
+		font-weight: 500;
+	}
+
+	h1 {
+		margin: 0;
+		font-size: clamp(2.75rem, 7vw, 4.875rem);
+		line-height: 1;
+		letter-spacing: -0.06em;
+	}
+
+	.prose {
+		max-width: 39rem;
+		padding-block: clamp(2rem, 7vw, 4.5rem);
+	}
+
+	.prose p {
+		margin: 1rem 0 0;
+		color: var(--muted);
+		font-size: 1.05rem;
+		line-height: 1.7;
+	}
+
+	.prose section {
+		margin-block-start: 2rem;
+		padding-block-start: 1.25rem;
+		border-block-start: 1px solid var(--line);
+	}
+
+	.prose h2 {
+		margin: 0;
+		font-size: 1.45rem;
+	}
+
+	.prose ul {
+		margin-block: 0.75rem 0;
+		padding-inline-start: 1.2rem;
+		color: var(--muted);
+		line-height: 1.65;
+	}
+
+	.prose li + li {
+		margin-block-start: 0.6rem;
+	}
+
+	.prose a {
+		color: var(--ink);
+	}
+</style>
+
+<style>
+	.shell {
+		width: min(100% - 3rem, 61rem);
+		margin-inline: auto;
+	}
+
+	.site-header {
+		border-bottom: 1px solid var(--line);
+	}
+
+	.navigation,
+	.navigation ul {
+		display: flex;
+		align-items: center;
+	}
+
+	.navigation {
+		min-height: 4rem;
+		justify-content: space-between;
+		gap: 0.25rem 1rem;
+	}
+
+	.wordmark {
+		font: 700 1.35rem Georgia, serif;
+		text-decoration: none;
+	}
+
+	.navigation ul {
+		flex-wrap: wrap;
+		gap: 0.25rem clamp(0.65rem, 3vw, 2rem);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.navigation li a {
+		display: inline-block;
+		padding-block: 0.6rem;
+		color: var(--muted);
+		font-size: 0.9rem;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.navigation li a:hover,
+	.navigation li a[aria-current] {
+		color: var(--ink);
+		text-decoration: underline;
+	}
+
+	.navigation li a[aria-current] {
+		text-decoration-color: #b18324;
+		text-decoration-thickness: 2px;
+	}
+
+	@media (max-width: 36rem) {
+		.shell {
+			width: calc(100% - 2rem);
+		}
+
+		.navigation {
+			flex-wrap: wrap;
+			padding-block: 0.4rem;
+		}
+
+		.navigation li a {
+			font-size: 0.82rem;
+		}
+	}
+</style>

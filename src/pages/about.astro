@@ -1,0 +1,22 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { affiliation } from '../site';
+---
+
+<SiteLayout page="about">
+	<article class="prose">
+		<h1>about</h1>
+		<p>
+			I’m doing a PhD in economics at {affiliation}.
+			I use game theory and simulations to study how competing pricing algorithms respond to one another.
+		</p>
+		<p>Alongside my PhD, I work as a data/cloud engineer.</p>
+		<section>
+			<h2>profiles</h2>
+			<ul>
+				<li><a href="https://orcid.org/0009-0009-9839-9948">ORCID</a></li>
+				<li><a href="https://github.com/cynda11">GitHub</a></li>
+			</ul>
+		</section>
+	</article>
+</SiteLayout>

@@ -1,0 +1,87 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const aquariums = [
+	{
+		city: 'Nagoya',
+		name: 'Port of Nagoya Public Aquarium',
+		url: 'https://nagoyaaqua.jp/english/',
+		description: 'The sheer size of the main pool impressed me, and seeing the orca and dolphins was a highlight. I loved the belugas, too.',
+	},
+	{
+		city: 'Osaka',
+		name: 'Osaka Aquarium Kaiyukan',
+		url: 'https://pop3.kaiyukan.com/language/eng/about.html',
+		description: 'The huge Pacific Ocean tank was the standout for me, especially the whale shark. I also loved seeing a sunfish.',
+	},
+	{
+		city: 'Monaco',
+		name: 'Oceanographic Museum of Monaco',
+		url: 'https://musee.oceano.org/en/practical-info/',
+		description: 'My favourite part was the terrace overlooking the Mediterranean. Finding a pool with a turtle up there made it even better.',
+	},
+	{
+		city: 'Copenhagen',
+		name: 'Den Blå Planet',
+		url: 'https://denblaaplanet.dk/',
+		description: 'It felt small and charming. The sea otters were easily my favourite part.',
+	},
+	{
+		city: 'San Sebastián',
+		name: 'Aquarium de San Sebastián',
+		url: 'https://www.euskadi.eus/en/aquariums/aquarium-de-donostia-san-sebastian/web01-ejeduki/en/',
+		description: 'The aquarium has a 360-degree tunnel through its main tank. Sharks and rays can swim right over the walkway.',
+	},
+	{
+		city: 'Istanbul',
+		name: 'İstanbul Akvaryum, Florya',
+		url: 'https://www.istanbulakvaryum.com/corporate/about-istanbul-aquarium',
+		description: 'Nothing here really wowed me.',
+	},
+];
+---
+
+<SiteLayout page="misc" subpageTitle="aquarium ranking">
+	<div class="prose">
+		<h1>aquarium ranking</h1>
+		<ol class="ranking">
+			{aquariums.map(({ city, name, url, description }) => (
+				<li>
+					<h2>{city}</h2>
+					<a class="aquarium-name" href={url}>{name}</a>
+					<p>{description}</p>
+				</li>
+			))}
+		</ol>
+		<p><a href={`${base}/misc/`}>Back to misc</a></p>
+	</div>
+</SiteLayout>
+
+<style>
+	.ranking {
+		margin: 1.65rem 0 0;
+		padding-inline-start: 1.5rem;
+	}
+
+	.ranking li {
+		padding: 0.8rem 0 1.1rem 0.35rem;
+		border-block-start: 1px solid var(--line);
+	}
+
+	.ranking li::marker {
+		color: var(--muted);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.aquarium-name {
+		display: inline-block;
+		margin-block-start: 0.25rem;
+		font-size: 0.9rem;
+	}
+
+	.ranking p {
+		margin-block-start: 0.5rem;
+	}
+</style>

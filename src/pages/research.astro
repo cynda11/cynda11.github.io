@@ -1,0 +1,114 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout page="research">
+	<section class="prose">
+		<h1>research</h1>
+		<p>
+			I study algorithmic collusion, which is when competing pricing algorithms learn to keep prices
+			higher than they would under normal competition, without communicating or being told to coordinate.
+		</p>
+		<nav class="section-links" aria-label="On this page">
+			<a href="#publications">publications</a>
+			<a href="#talks">talks &amp; recognition</a>
+		</nav>
+
+		<section id="publications">
+			<h2>publications</h2>
+			<h3 class="year">2026</h3>
+			<ul class="publications" role="list">
+				<li>
+					<h4><a href="https://ps.stat.gov.pl/Article/2026/3/036-055">Convergence to multiple price equilibria in algorithmic collusion</a></h4>
+					<p class="citation"><cite>Przegląd Statystyczny. Statistical Review</cite>, 73(3), 36–55</p>
+					<details>
+						<summary>summary</summary>
+						<p>In simulations, similar average prices can hide different outcomes: prices that stay high or prices that repeatedly rise and fall.</p>
+					</details>
+				</li>
+				<li>
+					<h4><a href="https://civicaplus.sgh.waw.pl/pl/zadanie-2-organizacja-miedzynarodowej-konferencji-naukowej-w-obszarach-priorytetowych-badan-civica">Memory Arms Race in Q-Learning: How Memory Asymmetry Shapes Algorithmic Collusion in Sequential Pricing</a></h4>
+					<p class="citation">
+						With Mateusz Zawisza · Chapter 15 in{' '}
+						<cite>Governance, Environment and Democracy at the Crossroads: The EU Economy and Society in the 21st Century</cite>{' '}
+						· SGH Publishing House
+					</p>
+					<details>
+						<summary>summary</summary>
+						<p>Two algorithms use Q-learning and take turns setting prices. We ask what happens when one can look further back at past prices than the other.</p>
+					</details>
+				</li>
+			</ul>
+		</section>
+
+		<section id="talks">
+			<h2>talks &amp; recognition</h2>
+			<ul>
+				<li>
+					<a href="https://www.sgh.waw.pl/kae/aktualnosci-kolegia/wyroznienie-w-konkursie-na-najlepszy-referat-podczas-konferencji-mzbo">Honourable mention in the best paper competition</a>{' '}
+					— 44th MZBO conference, Poznań, October 2026 (with Mateusz Zawisza).
+				</li>
+			</ul>
+		</section>
+	</section>
+</SiteLayout>
+
+<style>
+	.section-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 1.25rem;
+		margin-block-start: 1rem;
+		font-size: 0.9rem;
+	}
+
+	.year {
+		margin: 1.15rem 0 0;
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+
+	ul.publications {
+		margin: 0.5rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	ul.publications li {
+		margin: 0;
+		padding-block: 0.8rem;
+		border-block-start: 1px solid var(--line);
+	}
+
+	h4 {
+		margin: 0;
+		font-size: 1rem;
+		line-height: 1.45;
+	}
+
+	.publications p {
+		margin-block-start: 0.35rem;
+		font-size: 0.97rem;
+	}
+
+	.publications .citation {
+		font-size: 0.86rem;
+	}
+
+	details {
+		margin-block-start: 0.35rem;
+	}
+
+	summary {
+		width: fit-content;
+		padding-block: 0.25rem;
+		color: var(--ink);
+		font-size: 0.86rem;
+		cursor: pointer;
+	}
+
+	summary:focus-visible {
+		outline: 2px solid #536936;
+		outline-offset: 3px;
+	}
+</style>
